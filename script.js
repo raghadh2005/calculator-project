@@ -14,6 +14,10 @@ function updateDisplay() {
 // إدخال الأرقام
 function addNumber(number) {
 
+    if (currentNumber === "خطأ") {
+        clearDisplay();
+    }
+
     if (shouldReset) {
         currentNumber = "0";
         shouldReset = false;
@@ -34,6 +38,8 @@ function addNumber(number) {
 
 // اختيار العملية الحسابية
 function chooseOperator(op) {
+
+    if (currentNumber === "خطأ") return;
 
     if (operator !== null && !shouldReset) {
         calculate();
@@ -73,6 +79,7 @@ function calculate() {
                 currentNumber = "خطأ";
                 updateDisplay();
                 clearCalculation();
+                shouldReset = true;
                 return;
             }
 
@@ -107,7 +114,7 @@ function clearDisplay() {
 // حذف آخر رقم
 function deleteNumber() {
 
-    if (shouldReset) {
+    if (shouldReset || currentNumber === "خطأ") {
         return;
     }
 
@@ -122,6 +129,8 @@ function deleteNumber() {
 
 // حساب النسبة المئوية
 function percentage() {
+
+    if (currentNumber === "خطأ") return;
 
     currentNumber = String(parseFloat(currentNumber) / 100);
 
@@ -151,6 +160,7 @@ document.addEventListener("keydown", function(event) {
     }
 
     else if (key === "Backspace") {
+        event.preventDefault();
         deleteNumber();
     }
 
