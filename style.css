@@ -1,0 +1,131 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #171717;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #aaaaaa;
+    font-size: 16px;
+}
+
+.calculator {
+    background-color: #242424;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 350px;
+    margin: auto;
+}
+
+.calculator h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.display {
+    background-color: #111111;
+    color: white;
+    min-height: 65px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 28px;
+    text-align: left;
+    direction: ltr;
+    overflow: hidden;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 55px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b3b3b;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #555555;
+}
+
+.clear {
+    background-color: #b83232;
+}
+
+.delete {
+    background-color: #555555;
+}
+
+.percent {
+    background-color: #555555;
+}
+
+.operator {
+    background-color: #3569a8;
+}
+
+.equal {
+    background-color: #24934b;
+    grid-column: span 4;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.keyboard-help {
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+.keyboard-help h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.keyboard-help p {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+@media (max-width: 400px) {
+    .calculator {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+}
